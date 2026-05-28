@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Cursos Online</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #1f2937;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    header span {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .module-header h2 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .module-header p {
+      color: #6b7280;
+      font-size: 15px;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .video-area {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(rgba(10, 18, 40, 0.72), rgba(10, 18, 40, 0.72)),
+        url('https://i.ytimg.com/vi/7q6aj5idjwY/maxresdefault.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 14px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 24px;
+    }
+
+    .play-button {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: 0.2s;
+      text-decoration: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .play-button:hover {
+      background: #1d4ed8;
+      transform: scale(1.05);
+    }
+
+    .video-area h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .video-area p {
+      color: #d1d5db;
+      font-size: 14px;
+    }
+
+    .lesson-list h3,
+    .progress-card h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .lesson {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      gap: 14px;
+    }
+
+    .lesson-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lesson-info strong {
+      font-size: 16px;
+    }
+
+    .lesson-info small {
+      color: #6b7280;
+    }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .watched {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .not-watched {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .progress-card {
+      align-self: start;
+    }
+
+    .progress-number {
+      font-size: 42px;
+      font-weight: bold;
+      color: #2563eb;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      width: 60%;
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+    }
+
+    .progress-card p {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .continue-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .continue-box strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .continue-box small {
+      color: #6b7280;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+      }
+
+      .module-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .video-area {
+        min-height: 240px;
+      }
+
+      .lesson {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EducaOnline</h1>
+    <span>Aluno: Daniel • Acesso mobile</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="module-header">
+        <div>
+          <h2>Módulo: Fundamentos de Programação</h2>
+          <p>Acesse suas aulas, continue de onde parou e acompanhe seu progresso.</p>
+        </div>
+
+        <span class="badge">Iniciante</span>
+      </div>
+
+      <div class="video-area">
+        <a class="play-button" href="https://youtu.be/7q6aj5idjwY?si=aXGiUsz8wYypX7SG" target="_blank" rel="noopener noreferrer">▶</a>
+        <h3>Aula 3: Estruturas Condicionais</h3>
+        <p>Você parou em 08:42. Clique para continuar do ponto onde parou.</p>
+      </div>
+
+      <div class="lesson-list">
+        <h3>Aulas do módulo</h3>
+
+        <div class="lesson">
+          <div class="lesson-info">
+            <strong>Aula 1 - Introdução ao curso</strong>
+            <small>Duração: 12 minutos</small>
+          </div>
+          <span class="status watched">Assistida</span>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-info">
+            <strong>Aula 2 - Variáveis e tipos de dados</strong>
+            <small>Duração: 18 minutos</small>
+          </div>
+          <span class="status watched">Assistida</span>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-info">
+            <strong>Aula 3 - Estruturas Condicionais</strong>
+            <small>Duração: 22 minutos</small>
+          </div>
+          <span class="status not-watched">Não assistida</span>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-info">
+            <strong>Aula 4 - Laços de repetição</strong>
+            <small>Duração: 25 minutos</small>
+          </div>
+          <span class="status not-watched">Não assistida</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary">Continuar aula</button>
+        <button class="btn btn-secondary">Marcar como assistida</button>
+      </div>
+    </section>
+
+    <aside class="card progress-card">
+      <h3>Progresso do módulo</h3>
+      <div class="progress-number">60%</div>
+
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+
+      <p>Você assistiu 2 de 4 aulas deste módulo.</p>
+
+      <div class="continue-box">
+        <strong>Próxima aula</strong>
+        <small>Continue em: Aula 3 - Estruturas Condicionais</small>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Plataforma de cursos online — versão responsiva para celular.
+  </footer>
+</body>
+</html>
